@@ -1,0 +1,445 @@
+{
+	"info": {
+		"_postman_id": "ac7af21f-7c6c-4e83-b989-33e41e8ea6d3",
+		"name": "Bakery",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "39934031"
+	},
+	"item": [
+		{
+			"name": "Регистрация",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"first_name\": \"Виктория\",\r\n  \"last_name\": \"Иванова\",\r\n  \"email\": \"viktoria2@mail.ru\",\r\n  \"phone\": \"+79001234567\",\r\n  \"password\": \"PaSSword123\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://k-gazizova.xn--80ahdri7a.site/api/register",
+					"protocol": "http",
+					"host": [
+						"k-gazizova",
+						"xn--80ahdri7a",
+						"site"
+					],
+					"path": [
+						"api",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Авторизация",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"viktoria3@mail.ru\",\r\n  \"password\": \"PaSSword123\"\r\n}\r\n\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://k-gazizova.xn--80ahdri7a.site/api/login",
+					"protocol": "http",
+					"host": [
+						"k-gazizova",
+						"xn--80ahdri7a",
+						"site"
+					],
+					"path": [
+						"api",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Получения меню",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://k-gazizova.xn--80ahdri7a.site/api/products",
+					"protocol": "http",
+					"host": [
+						"k-gazizova",
+						"xn--80ahdri7a",
+						"site"
+					],
+					"path": [
+						"api",
+						"products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Просмотр товара",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://k-gazizova.xn--80ahdri7a.site/api/products/2",
+					"protocol": "http",
+					"host": [
+						"k-gazizova",
+						"xn--80ahdri7a",
+						"site"
+					],
+					"path": [
+						"api",
+						"products",
+						"2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Создание товара (администратор)",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "iv6c6s03Py-GJog0tl60t4ecMtvB-8YR",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Торт\",\r\n  \"description\": \"Нежный сливочный чизкейк\",\r\n  \"price\": 1200,\r\n  \"category\": \"in_stock\",\r\n  \"category_id\": 1\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://k-gazizova.xn--80ahdri7a.site/api/products",
+					"protocol": "http",
+					"host": [
+						"k-gazizova",
+						"xn--80ahdri7a",
+						"site"
+					],
+					"path": [
+						"api",
+						"products"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Редактирование товара (администратор)",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "iv6c6s03Py-GJog0tl60t4ecMtvB-8YR",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Пряник\",\r\n  \"description\": \"Нежный сливочный\",\r\n  \"price\": 1400,\r\n  \"category\": \"in_stock\",\r\n  \"category_id\": 1\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://k-gazizova.xn--80ahdri7a.site/api/products/3",
+					"protocol": "http",
+					"host": [
+						"k-gazizova",
+						"xn--80ahdri7a",
+						"site"
+					],
+					"path": [
+						"api",
+						"products",
+						"3"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Удаление товара (администратор)",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "iv6c6s03Py-GJog0tl60t4ecMtvB-8YR",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://k-gazizova.xn--80ahdri7a.site/api/products/3",
+					"protocol": "http",
+					"host": [
+						"k-gazizova",
+						"xn--80ahdri7a",
+						"site"
+					],
+					"path": [
+						"api",
+						"products",
+						"3"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Просмотр профиля (пользователь)",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "FS8TKnQipMEj9-8ihTTuGYQNQJrQAUAY",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://k-gazizova.xn--80ahdri7a.site/api/profile",
+					"protocol": "http",
+					"host": [
+						"k-gazizova",
+						"xn--80ahdri7a",
+						"site"
+					],
+					"path": [
+						"api",
+						"profile"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Обновление профиля (пользователь)",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "FS8TKnQipMEj9-8ihTTuGYQNQJrQAUAY",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"first_name\": \"Виктория2\"\r\n}\r\n\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://k-gazizova.xn--80ahdri7a.site/api/profile",
+					"protocol": "http",
+					"host": [
+						"k-gazizova",
+						"xn--80ahdri7a",
+						"site"
+					],
+					"path": [
+						"api",
+						"profile"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Получение списка заказов (пользователь)",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "FS8TKnQipMEj9-8ihTTuGYQNQJrQAUAY",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://k-gazizova.xn--80ahdri7a.site/api/orders",
+					"protocol": "http",
+					"host": [
+						"k-gazizova",
+						"xn--80ahdri7a",
+						"site"
+					],
+					"path": [
+						"api",
+						"orders"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Загрузка изображения товара (администратор)",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "iv6c6s03Py-GJog0tl60t4ecMtvB-8YR",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "image",
+							"type": "file",
+							"src": "postman-cloud:///1f0dc2de-b1c8-4800-9891-cea78ebdc882"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://k-gazizova.xn--80ahdri7a.site/api/products/2/image",
+					"protocol": "http",
+					"host": [
+						"k-gazizova",
+						"xn--80ahdri7a",
+						"site"
+					],
+					"path": [
+						"api",
+						"products",
+						"2",
+						"image"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Создание заказа (пользователь)",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "FS8TKnQipMEj9-8ihTTuGYQNQJrQAUAY",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"user_id\": 7,\r\n  \"customer_name\": \"Виктория2\",\r\n  \"customer_email\": \"viktoria3@mail.ru\",\r\n  \"items\": [\r\n    {\r\n      \"product_id\": 5,\r\n      \"quantity\": 1\r\n    }\r\n  ],\r\n  \"total_amount\": 1500,\r\n  \"comment\": \"Нужна красивая упаковка.\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://k-gazizova.xn--80ahdri7a.site/api/orders",
+					"protocol": "http",
+					"host": [
+						"k-gazizova",
+						"xn--80ahdri7a",
+						"site"
+					],
+					"path": [
+						"api",
+						"orders"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Подтверждение заказа (администратор)",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "iv6c6s03Py-GJog0tl60t4ecMtvB-8YR",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "http://k-gazizova.xn--80ahdri7a.site/api/admin/orders/2/confirm",
+					"protocol": "http",
+					"host": [
+						"k-gazizova",
+						"xn--80ahdri7a",
+						"site"
+					],
+					"path": [
+						"api",
+						"admin",
+						"orders",
+						"2",
+						"confirm"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
